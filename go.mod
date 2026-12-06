@@ -4,8 +4,8 @@ go 1.27.4
 
 require (
 	github.com/golang-jwt/jwt/v5 v5.2.2
-	github.com/panyam/oneauth v0.3.26
-	github.com/panyam/oneauth/sshkeys v0.3.26
+	github.com/panyam/oneauth v0.3.29
+	github.com/panyam/oneauth/sshkeys v0.3.29
 	github.com/spf13/cobra v1.10.2
 	golang.org/x/term v0.46.0
 	gopkg.in/yaml.v3 v3.0.1
