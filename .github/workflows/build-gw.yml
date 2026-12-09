@@ -1,20 +1,14 @@
 name: build-gw
 
 # Builds the gateway image (env/gw: tailscale + the megh binary) for amd64 and
-# arm64 and pushes it to GHCR as megh-gw. It carries megh itself, so any change
-# to megh's Go code rebuilds it: `megh gw serve` and `megh gw nc` in the
-# container then match the CLI on main. Unlike the dev images it is tiny, so
+# arm64 and pushes it to GHCR as megh-gw. It carries megh itself, so each
+# published release rebuilds it: `megh gw serve` and `megh gw nc` in the
+# container then match the released CLI. Prereleases skip it. Unlike the dev images it is tiny, so
 # arm64 costs seconds, and a Mac pulls it rather than building a dev image.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "**.go"
-      - "go.mod"
-      - "go.sum"
-      - "env/gw/**"
-      - ".github/workflows/build-gw.yml"
+  release:
+    types: [published]
   workflow_dispatch:
 
 env:
@@ -22,6 +16,7 @@ env:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'release' || !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
