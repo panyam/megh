@@ -1,9 +1,9 @@
 name: build-env
 
 # Builds the megh dev-env images and pushes them to GHCR. This is the
-# "regenerate and roll" path: change env/base/*, push, and the new image tags are
-# available for every provider to pull. No box is ever mutated in place and
-# snapshotted.
+# "regenerate and roll" path: change env/base/*, publish a release, and the new
+# image tags are available for every provider to pull. Prereleases skip it. No
+# box is ever mutated in place and snapshotted.
 #
 # Two flavors from ONE source (provision.sh, gated by MEGH_SLIM):
 #   base  - full: everything incl. Playwright + headed display + code-server
@@ -13,15 +13,8 @@ name: build-env
 # or keys. The end state serves images from a self-hosted Forgejo registry.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "env/**"
-      # The image bakes megh.yaml.example to /etc/megh/megh.yaml, the box's
-      # last-resort config. The REAL one is private and reaches a box through
-      # files: + symlinks: at ~/.config/megh/megh.yaml, which discovery prefers.
-      - "megh.yaml.example"
-      - ".github/workflows/build-env.yml"
+  release:
+    types: [published]
   workflow_dispatch:
 
 env:
@@ -29,6 +22,7 @@ env:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'release' || !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -45,6 +39,9 @@ jobs:
 
       # Stage the megh binary + config into the image build context so a box can
       # manage/hydrate itself locally. Static build so it runs on any base.
+      # The image bakes megh.yaml.example to /etc/megh/megh.yaml, the box's
+      # last-resort config. The REAL one is private and reaches a box through
+      # files: + symlinks: at ~/.config/megh/megh.yaml, which discovery prefers.
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
