@@ -99,6 +99,8 @@ environment and never in either.
 - `WORKFLOW.md` — the operational runbook.
 - `DESIGN.md` — the settled decisions and rationale.
 - `internal/features/NOTES.md` — implementation lore for the `enable` features.
+- CI: `make ci` runs all of it (`scripts/ci.sh`). `ci.yml` only sets up Go and runs
+  `make ci-go`. `make hooks` installs local-ci's pre-push hook (panyam/ci-actions).
 
 ## Layout
 

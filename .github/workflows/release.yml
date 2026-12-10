@@ -1,3 +1,4 @@
+# local-ci: github-only. It publishes the rolling `latest` release binaries on each push to main.
 name: release
 
 # Publish a megh binary you can fetch from anywhere, which is what makes a phone

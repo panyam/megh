@@ -1,3 +1,4 @@
+# local-ci: github-only. It builds images and pushes them to GHCR, on each release.
 name: build-env
 
 # Builds the megh dev-env images and pushes them to GHCR. This is the
