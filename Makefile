@@ -58,6 +58,16 @@ test: ## go vet + go test (includes vendored-asset integrity check)
 	go vet ./...
 	go test ./...
 
+# --- CI (panyam/ci-actions local-ci) ------------------------------------------
+# The job in .github/workflows/ci.yml runs make ci-go; make ci runs every group (scripts/ci.sh).
+.PHONY: ci ci-go hooks
+ci: ## run all of CI, as GitHub runs it
+	scripts/ci.sh all
+ci-go:
+	scripts/ci.sh go
+hooks: ## install local-ci's pre-push hook in this clone
+	scripts/local-ci install-hook
+
 # --- vendored web assets (webterm page: xterm.js/css) -------------------------
 .PHONY: vendor
 vendor: ## refresh vendored webterm assets from pinned internal/features/vendor/versions.env
