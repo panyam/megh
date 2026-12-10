@@ -5,6 +5,7 @@ Maintained by /checkpoint: one thread per branch, pruned when the branch merges.
 
 ## At a glance
 
+- 2026-12-10: CI runs through `make ci-<group>` on panyam/ci-actions local-ci v0.5.0 (PR #144). The repo is still in github mode; switching to `CI_MODE=local` (local-ci-serve on this Mac runs it) waits on the owner's OK.
 - No open branches; nothing is half-done. No mission is active (`/retriage` would set one).
 - Candidates for next: #114 (bug: the older tailnet dial path uses the bare box name, which a
   local host can shadow; #115 already fixed the key-free fallback), #116 (idea: state on a small
